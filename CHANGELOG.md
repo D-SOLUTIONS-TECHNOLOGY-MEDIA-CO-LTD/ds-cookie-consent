@@ -8,6 +8,10 @@
 
 - **Google AdSense** trong cơ sở dữ liệu cookie đã biết (`2026.11.28.1`): cookie `__gads`, `__gpi`, `__eoi`; nhận diện script `adsbygoogle.js` và máy chủ `googlesyndication.com`, `adtrafficquality.google` (nhóm Tiếp thị). Quét sâu giờ báo được AdSense: mọi kết nối tới máy chủ AdSense trước khi khách đồng ý (hoặc sau khi từ chối) là vi phạm, kể cả khi chưa có cookie AdSense.
 
+### Fixed
+
+- Ô chọn ở tab **Nền tảng** phóng lên 25px để đủ vùng bấm tối thiểu 24px (WCAG 2.2, tiêu chí 2.5.8).
+
 ## 1.0.1
 
 ### Changed
