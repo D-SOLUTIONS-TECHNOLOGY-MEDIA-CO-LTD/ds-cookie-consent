@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), phiên bản theo [Semantic Versioning](https://semver.org/). Workflow phát hành lấy phần của từng phiên bản (từ dòng `## x.y.z` tới dòng `##` kế tiếp) làm ghi chú của GitHub Release, nên giữ đúng dạng tiêu đề này.
 
+## Chưa phát hành
+
+### Added
+
+- **Google AdSense** trong cơ sở dữ liệu cookie đã biết (`2026.11.28.1`): cookie `__gads`, `__gpi`, `__eoi`; nhận diện script `adsbygoogle.js` và máy chủ `googlesyndication.com`, `adtrafficquality.google` (nhóm Tiếp thị). Quét sâu giờ báo được AdSense: mọi kết nối tới máy chủ AdSense trước khi khách đồng ý (hoặc sau khi từ chối) là vi phạm, kể cả khi chưa có cookie AdSense.
+
 ## 1.0.1
 
 ### Changed

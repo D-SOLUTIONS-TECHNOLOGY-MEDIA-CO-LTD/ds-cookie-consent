@@ -126,6 +126,14 @@ class DeepScanViolationsTest extends TestCase {
 		$this->assertSame( array( 'www.googleadservices.com' ), array_column( $split['warnings']['before_choice'], 'name' ), 'Google Ads set nothing in this phase' );
 	}
 
+	public function test_an_adsense_host_is_a_violation_even_without_an_adsense_cookie() {
+		$vendors = array( array( 'host' => 'pagead2.googlesyndication.com', 'slug' => 'google-adsense', 'category' => 'marketing' ) );
+		$data    = $this->data( array( 'before_choice' => DeepScanFixtures::phase( array(), array( 'pagead2.googlesyndication.com' ) ) ) );
+		$split   = DeepScanViolations::split_consent_mode_pings( DeepScanViolations::compute( $data, array(), $vendors ) );
+		$this->assertSame( array( 'pagead2.googlesyndication.com' ), array_column( $split['violations']['before_choice'], 'name' ), 'AdSense has no cookieless Consent Mode ping' );
+		$this->assertSame( array(), $split['warnings']['before_choice'] );
+	}
+
 	public function test_the_ping_service_list_can_be_narrowed() {
 		$data  = $this->data( array( 'before_choice' => DeepScanFixtures::phase( array(), array( 'www.google-analytics.com' ) ) ) );
 		$v     = DeepScanViolations::compute( $data, array(), array( array( 'host' => 'www.google-analytics.com', 'slug' => 'google-analytics', 'category' => 'analytics' ) ) );

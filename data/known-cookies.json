@@ -1,7 +1,7 @@
 {
-  "version": "2026.11.08.2",
-  "generated_at": "2026-11-08T16:00:00Z",
-  "sha256": "68449b524c483164220cc90ddb575f7b43b2c5436ee6756af23ef13cfa043d18",
+  "version": "2026.11.28.1",
+  "generated_at": "2026-11-28T03:00:00Z",
+  "sha256": "03cd2963ea8cf945d98c6a3bca6ebf9f9b2484f4238d8f3722c00374fd6e43aa",
   "services": [
     {
       "slug": "cloudflare",
@@ -235,6 +235,62 @@
           "duration_seconds": 7776000,
           "purpose_vi": "Lưu thông tin nhấp chuột quảng cáo để đo lường chuyển đổi Google Ads",
           "purpose_en": "Stores ad click information to measure Google Ads conversions",
+          "domain_hint": ""
+        }
+      ]
+    },
+    {
+      "slug": "google-adsense",
+      "name": "Google AdSense",
+      "category": "marketing",
+      "provider_company": "Google LLC",
+      "privacy_url": "https://policies.google.com/technologies/ads",
+      "country": "US",
+      "is_third_party": true,
+      "script_patterns": {
+        "hosts": [
+          "adtrafficquality.google",
+          "googlesyndication.com"
+        ],
+        "src_regex": [
+          "pagead2\\.googlesyndication\\.com/pagead/js/adsbygoogle\\.js"
+        ],
+        "inline_regex": [
+          "adsbygoogle"
+        ]
+      },
+      "cookies": [
+        {
+          "name": "__eoi",
+          "is_pattern": false,
+          "storage": "cookie",
+          "duration_vi": "6 tháng",
+          "duration_en": "6 months",
+          "duration_seconds": 15552000,
+          "purpose_vi": "Phát hiện gian lận và lượt hiển thị quảng cáo không hợp lệ",
+          "purpose_en": "Detects fraud and invalid ad impressions",
+          "domain_hint": ""
+        },
+        {
+          "name": "__gads",
+          "is_pattern": false,
+          "storage": "cookie",
+          "duration_vi": "13 tháng",
+          "duration_en": "13 months",
+          "duration_seconds": 33696000,
+          "purpose_vi": "Cho phép website hiển thị quảng cáo Google và giới hạn số lần một quảng cáo được hiện",
+          "purpose_en": "Lets the site show Google ads and caps how often an ad is shown",
+          "domain_hint": ""
+        },
+        {
+          "name": "__gpi",
+          "is_pattern": false,
+          "storage": "cookie",
+          "duration_vi": "13 tháng",
+          "duration_en": "13 months",
+          "duration_seconds": 33696000,
+          "purpose_vi": "Ghi nhận hành vi xem quảng cáo để hiển thị quảng cáo Google phù hợp hơn",
+          "purpose_en": "Records ad viewing behaviour to show more relevant Google ads",
           "domain_hint": ""
         }
       ]

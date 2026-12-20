@@ -1,5 +1,5 @@
 {
-  "meta": { "version": "2026.11.08.2", "generated_at": "2026-11-08T16:00:00Z" },
+  "meta": { "version": "2026.11.28.1", "generated_at": "2026-11-28T03:00:00Z" },
   "services": [
     {
       "slug": "ds-cookie-consent", "name": "DS Cookie Consent", "category": "necessary",
@@ -80,6 +80,23 @@
           "purpose_vi": "Kiểm tra trình duyệt có cho phép cookie hay không", "purpose_en": "Checks whether the browser accepts cookies", "domain_hint": ".doubleclick.net" },
         { "name": "_gcl_dc", "storage": "cookie", "duration_vi": "90 ngày", "duration_en": "90 days", "duration_seconds": 7776000,
           "purpose_vi": "Lưu thông tin nhấp chuột quảng cáo để đo lường chuyển đổi Floodlight", "purpose_en": "Stores ad click information to measure Floodlight conversions", "domain_hint": "" }
+      ]
+    },
+    {
+      "slug": "google-adsense", "name": "Google AdSense", "category": "marketing",
+      "provider_company": "Google LLC", "privacy_url": "https://policies.google.com/technologies/ads", "country": "US", "is_third_party": true,
+      "script_patterns": {
+        "hosts": ["googlesyndication.com", "adtrafficquality.google"],
+        "src_regex": ["pagead2\\.googlesyndication\\.com/pagead/js/adsbygoogle\\.js"],
+        "inline_regex": ["adsbygoogle"]
+      },
+      "cookies": [
+        { "name": "__gads", "storage": "cookie", "duration_vi": "13 tháng", "duration_en": "13 months", "duration_seconds": 33696000,
+          "purpose_vi": "Cho phép website hiển thị quảng cáo Google và giới hạn số lần một quảng cáo được hiện", "purpose_en": "Lets the site show Google ads and caps how often an ad is shown", "domain_hint": "" },
+        { "name": "__gpi", "storage": "cookie", "duration_vi": "13 tháng", "duration_en": "13 months", "duration_seconds": 33696000,
+          "purpose_vi": "Ghi nhận hành vi xem quảng cáo để hiển thị quảng cáo Google phù hợp hơn", "purpose_en": "Records ad viewing behaviour to show more relevant Google ads", "domain_hint": "" },
+        { "name": "__eoi", "storage": "cookie", "duration_vi": "6 tháng", "duration_en": "6 months", "duration_seconds": 15552000,
+          "purpose_vi": "Phát hiện gian lận và lượt hiển thị quảng cáo không hợp lệ", "purpose_en": "Detects fraud and invalid ad impressions", "domain_hint": "" }
       ]
     },
     {
