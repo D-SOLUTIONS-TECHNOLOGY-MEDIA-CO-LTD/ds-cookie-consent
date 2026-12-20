@@ -2,7 +2,7 @@
 
 Plugin WordPress hỏi khách truy cập về cookie, chặn script theo dõi cho tới khi khách đồng ý, ghi lại lựa chọn và giúp bạn lập danh mục cookie của site. Do **D-Solutions** phát triển để dùng chung cho mọi site khách hàng: plugin không gắn với một khách nào, mọi dữ liệu mẫu đều là bộ mẫu bạn tự bấm nạp.
 
-- Phiên bản hiện tại: 1.0.1, giấy phép GPL-2.0-or-later.
+- Phiên bản hiện tại: 1.0.2, giấy phép GPL-2.0-or-later.
 - Bản phát hành: [GitHub Releases](https://github.com/D-SOLUTIONS-TECHNOLOGY-MEDIA-CO-LTD/ds-cookie-consent/releases) (file `ds-cookie-consent.zip`), có cập nhật ngay trong trang Plugin của WordPress.
 - English: xem [phần tiếng Anh](#english) ở cuối trang.
 

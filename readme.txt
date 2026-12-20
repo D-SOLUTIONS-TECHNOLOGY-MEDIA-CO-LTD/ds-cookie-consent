@@ -4,7 +4,7 @@ Tags: cookie, consent, gdpr, consent mode, privacy
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,10 @@ Settings, caches and scheduled events are removed. The consent log and the catal
 
 == Changelog ==
 
+= 1.0.2 =
+* Google AdSense added to the known-cookie database (cookies `__gads`, `__gpi`, `__eoi`, Marketing category). A deep scan reports any AdSense host contacted before consent (or after refusal) as a violation, even without an AdSense cookie.
+* Accessibility: the Platforms tab checkboxes are 25px so they meet the 24px minimum target size (WCAG 2.2, 2.5.8).
+
 = 1.0.1 =
 * YouTube and Google Maps moved from Marketing to the Functional category; third-party functional embeds stay blocked until the visitor allows Functional.
 * The Functional group is shown separately by default (existing sites keep their saved setting). Consent Mode mapping is unchanged.
@@ -99,6 +103,9 @@ Settings, caches and scheduled events are removed. The consent log and the catal
 * English source strings with a Vietnamese translation; GitHub Releases updater.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Google AdSense in the known-cookie database; deep scan flags AdSense before consent as a violation.
 
 = 1.0.1 =
 Functional category shown by default, YouTube and Google Maps moved to Functional, deep scan violation emails. Sites with saved settings keep their colours and Functional setting.
