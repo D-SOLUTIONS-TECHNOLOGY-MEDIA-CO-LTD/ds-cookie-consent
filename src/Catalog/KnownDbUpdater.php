@@ -17,15 +17,56 @@ final class KnownDbUpdater {
 
 	const META_OPTION = 'dscc_known_db_meta';
 
+	/** Daily cron event that checks the source URL for a newer database. */
+	const CRON_HOOK = 'dscc_known_db_update';
+
+	/** Database published from the plugin repository; sites follow it unless the setting or filter says otherwise. */
+	const DEFAULT_URL = 'https://raw.githubusercontent.com/D-SOLUTIONS-TECHNOLOGY-MEDIA-CO-LTD/ds-cookie-consent/main/data/known-cookies.json';
+
 	/**
-	 * Configured source URL (setting advanced.known_db_url, filter dscc_known_db_url).
+	 * Register the daily check.
+	 */
+	public static function register() {
+		add_action( self::CRON_HOOK, array( __CLASS__, 'cron_update' ) );
+	}
+
+	/**
+	 * Schedule the daily check when it is missing (activation, admin visits).
+	 */
+	public static function schedule() {
+		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON_HOOK );
+		}
+	}
+
+	/**
+	 * Remove the daily check (deactivation).
+	 */
+	public static function unschedule() {
+		wp_clear_scheduled_hook( self::CRON_HOOK );
+	}
+
+	/**
+	 * Cron callback: fetch the configured database. A failure leaves the current database in place and is
+	 * retried the next day; the manual button on the Platforms tab shows the reason.
+	 */
+	public static function cron_update() {
+		$url = self::configured_url();
+		if ( '' !== $url ) {
+			self::update( $url );
+		}
+	}
+
+	/**
+	 * Source URL: the setting advanced.known_db_url, or DEFAULT_URL when it is empty, then the filter
+	 * dscc_known_db_url (return '' to turn remote updates off).
 	 *
-	 * @return string Empty when none is configured.
+	 * @return string Empty when remote updates are turned off.
 	 */
 	public static function configured_url() {
 		$settings = \DSolutions\CookieConsent\Settings\Settings::group( 'advanced' );
-		$default  = isset( $settings['known_db_url'] ) ? (string) $settings['known_db_url'] : '';
-		return (string) apply_filters( 'dscc_known_db_url', $default );
+		$setting  = isset( $settings['known_db_url'] ) ? trim( (string) $settings['known_db_url'] ) : '';
+		return trim( (string) apply_filters( 'dscc_known_db_url', '' !== $setting ? $setting : self::DEFAULT_URL ) );
 	}
 
 	/**
@@ -33,7 +74,8 @@ final class KnownDbUpdater {
 	 * private and loopback addresses.
 	 *
 	 * @param string $url HTTPS URL of known-cookies.json.
-	 * @return array|WP_Error {version, services, cookies} on success.
+	 * @return array|WP_Error {version, services, cookies, unchanged} on success; unchanged is true when the
+	 *                        download is not newer than the database in use, which is then kept as it is.
 	 */
 	public static function update( $url ) {
 		$url = trim( (string) $url );
@@ -66,6 +108,16 @@ final class KnownDbUpdater {
 			return new WP_Error( 'dscc_db_unverifiable', __( 'Update refused: the file has no SHA-256 checksum to verify.', 'ds-cookie-consent' ) );
 		}
 
+		$current = KnownDb::load();
+		if ( $current && version_compare( $parsed['data']['version'], $current->version(), '<=' ) ) {
+			return array(
+				'version'   => $current->version(),
+				'services'  => count( $current->services() ),
+				'cookies'   => $current->cookie_count(),
+				'unchanged' => true,
+			);
+		}
+
 		$saved = self::store( $body );
 		if ( is_wp_error( $saved ) ) {
 			return $saved;
@@ -82,9 +134,10 @@ final class KnownDbUpdater {
 		);
 		$db = KnownDb::from_json( $body );
 		return array(
-			'version'  => $parsed['data']['version'],
-			'services' => count( $parsed['data']['services'] ),
-			'cookies'  => $db ? $db->cookie_count() : 0,
+			'version'   => $parsed['data']['version'],
+			'services'  => count( $parsed['data']['services'] ),
+			'cookies'   => $db ? $db->cookie_count() : 0,
+			'unchanged' => false,
 		);
 	}
 

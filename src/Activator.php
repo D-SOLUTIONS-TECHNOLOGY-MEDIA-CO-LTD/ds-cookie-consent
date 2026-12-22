@@ -7,6 +7,7 @@
 
 namespace DSolutions\CookieConsent;
 
+use DSolutions\CookieConsent\Catalog\KnownDbUpdater;
 use DSolutions\CookieConsent\Database\Schema;
 use DSolutions\CookieConsent\Scanner\ScanScheduler;
 use DSolutions\CookieConsent\Settings\Settings;
@@ -26,6 +27,7 @@ final class Activator {
 		if ( ! wp_next_scheduled( 'dscc_cleanup_log' ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'dscc_cleanup_log' );
 		}
+		KnownDbUpdater::schedule();
 	}
 
 	/**
@@ -34,6 +36,7 @@ final class Activator {
 	public static function deactivate() {
 		wp_clear_scheduled_hook( 'dscc_cleanup_log' );
 		ScanScheduler::clear();
+		KnownDbUpdater::unschedule();
 	}
 
 	/**
@@ -81,13 +84,14 @@ final class Activator {
 	}
 
 	/**
-	 * Schema upgrade plus the daily cleanup schedule (admin screens).
+	 * Schema upgrade plus the daily cleanup and cookie database schedules (admin screens).
 	 */
 	public static function maybe_upgrade() {
 		self::ensure_schema();
 		if ( ! wp_next_scheduled( 'dscc_cleanup_log' ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'dscc_cleanup_log' );
 		}
+		KnownDbUpdater::schedule();
 	}
 
 	/**

@@ -196,10 +196,10 @@ $bump = add_query_arg( 'dscc_bump_nonce', wp_create_nonce( 'dscc_bump_version' )
 			'url',
 			array(
 				'class'       => 'regular-text',
-				'placeholder' => 'https://.../known-cookies.json',
+				'placeholder' => \DSolutions\CookieConsent\Catalog\KnownDbUpdater::DEFAULT_URL,
 			)
 		),
-		__( 'The https address of known-cookies.json (known-cookies.json.sha256 in the same folder). The update button on the Platforms tab only loads the file when the SHA-256 checksum matches.', 'ds-cookie-consent' )
+		__( 'Leave empty to use the database published by D-Solutions. The plugin checks this address once a day and the update button on the Platforms tab checks it on demand; a file is only loaded when it is newer and its SHA-256 checksum (known-cookies.json.sha256 in the same folder) matches.', 'ds-cookie-consent' )
 	);
 	F::row( __( 'Delete data on uninstall', 'ds-cookie-consent' ), 'dscc-advanced-delete_data_on_uninstall', F::checkbox( $g, 'delete_data_on_uninstall', $s['delete_data_on_uninstall'], __( 'Also delete the log table when the plugin is uninstalled', 'ds-cookie-consent' ) ) );
 	?>

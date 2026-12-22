@@ -4,6 +4,10 @@
 
 ## Chưa phát hành
 
+### Added
+
+- **Tự cập nhật danh mục cookie đã biết.** Plugin kiểm tra mỗi ngày một lần file `data/known-cookies.json` trên nhánh `main` của repo GitHub và nạp khi có phiên bản mới hơn, sau khi khớp mã SHA-256. Dịch vụ mới (như Pancake ở dưới) tới các site mà không cần phát hành plugin. Ô **Nâng cao > URL cập nhật danh mục cookie** để trống là dùng nguồn này; điền URL khác để đổi nguồn; bộ lọc `dscc_known_db_url` trả chuỗi rỗng để tắt. Nút cập nhật ở tab Nền tảng báo "đã là bản mới nhất" khi không có gì mới.
+
 ### Changed
 
 - **Pancake (chat plugin)** trong cơ sở dữ liệu cookie đã biết (`2026.12.21.1`) có thêm các khoá lưu trữ đo trên site thật: `user_activities_*`, `PANCAKE_CHAT_SESSION_*`, `TIME_CLOSE_WELCOME_MSG` (localStorage) và `pke_client_session` (sessionStorage); nhận diện thêm script `chat-plugin.pancake.vn/main/`. Các khoá này giờ được nhận ra và xếp vào nhóm Chức năng trong danh sách cookie và báo cáo quét, thay vì hiện là chưa phân loại.

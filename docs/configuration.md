@@ -117,7 +117,7 @@ Không có cài đặt riêng. **Tải cấu hình** xuất file JSON gồm cài
 | `trusted_ip_header` | `none` | Nguồn IP của khách: `none` (kết nối trực tiếp), `cf-connecting-ip`, `x-forwarded-for` (IP đầu tiên). Chỉ chọn header khi site thật sự nằm sau proxy đó, vì header có thể bị giả |
 | `consent_regions` | trống | Vùng mà Consent Mode mặc định `denied`; trống = mọi vùng. Mỗi dòng một mã ISO 3166 (`VN`, `US-CA`); tối đa 40 vùng và 140 ký tự gộp, phần thừa bị bỏ |
 | `url_passthrough` | tắt | Bật `url_passthrough` của Consent Mode: giữ thông tin quảng cáo trong URL khi chưa có đồng ý |
-| `known_db_url` | trống | URL https của `known-cookies.json` để cập nhật danh mục (có file `.sha256` cùng thư mục). URL không phải https bị từ chối |
+| `known_db_url` | trống | URL https của `known-cookies.json` để cập nhật danh mục (có file `.sha256` cùng thư mục). Để trống thì dùng file trên nhánh `main` của repo GitHub; plugin kiểm tra mỗi ngày một lần. URL không phải https bị từ chối |
 
 Hằng số trong `wp-config.php` (không nằm trong màn hình cài đặt): `DSCC_UPDATE_REPO`, `DSCC_GITHUB_TOKEN`, xem [release-and-updates.md](release-and-updates.md).
 

@@ -288,10 +288,11 @@ add_filter( 'dscc_github_token', function ( $token ) {
 
 `apply_filters( 'dscc_known_db_url', string $url ): string` — `src/Catalog/KnownDbUpdater.php`
 
-URL https của `known-cookies.json` cho nút *Cập nhật danh mục cookie*. Giá trị vào là `advanced.known_db_url`. Cần file `.sha256` cùng thư mục hoặc trường `sha256` trong JSON.
+URL https của `known-cookies.json` cho lần kiểm tra hằng ngày và nút *Cập nhật danh mục cookie*. Giá trị vào là `advanced.known_db_url`, hoặc `KnownDbUpdater::DEFAULT_URL` (file trên nhánh `main` của repo GitHub) khi cài đặt để trống. Trả về chuỗi rỗng để tắt cập nhật từ xa. Cần file `.sha256` cùng thư mục hoặc trường `sha256` trong JSON.
 
 ```php
 add_filter( 'dscc_known_db_url', fn() => 'https://example.com/dscc/known-cookies.json' );
+add_filter( 'dscc_known_db_url', '__return_empty_string' ); // tắt cập nhật từ xa
 ```
 
 ### dscc_client_ip

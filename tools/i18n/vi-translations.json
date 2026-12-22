@@ -984,6 +984,10 @@
     "msgstr": "Để trống thì dùng logo banner."
   },
   {
+    "msgid": "Leave empty to use the database published by D-Solutions. The plugin checks this address once a day and the update button on the Platforms tab checks it on demand; a file is only loaded when it is newer and its SHA-256 checksum (known-cookies.json.sha256 in the same folder) matches.",
+    "msgstr": "Để trống để dùng danh mục do D-Solutions phát hành. Plugin kiểm tra địa chỉ này mỗi ngày một lần, nút cập nhật ở tab Nền tảng kiểm tra ngay khi bấm; file chỉ được nạp khi mới hơn bản đang dùng và mã SHA-256 (known-cookies.json.sha256 cùng thư mục) khớp."
+  },
+  {
     "msgid": "Leave empty to use the default text (Content tab).",
     "msgstr": "Để trống thì dùng chữ mặc định (tab Nội dung)."
   },
@@ -1680,6 +1684,10 @@
     "msgstr": "Đã bỏ qua cookie \"%s\" vì nền tảng của nó không có trong file và cũng không có trên site này."
   },
   {
+    "msgid": "The cookie database is already up to date (version %s).",
+    "msgstr": "Danh mục cookie đã là bản mới nhất (phiên bản %s)."
+  },
+  {
     "msgid": "The cookie database update URL is not configured (Advanced tab).",
     "msgstr": "Chưa cấu hình URL cập nhật danh mục cookie (Nâng cao)."
   },
@@ -1726,10 +1734,6 @@
   {
     "msgid": "The host app manages consent: run every script as if the visitor pressed Accept all",
     "msgstr": "Ứng dụng chủ quản lý đồng ý: chạy mọi script như khi khách bấm Đồng ý tất cả"
-  },
-  {
-    "msgid": "The https address of known-cookies.json (known-cookies.json.sha256 in the same folder). The update button on the Platforms tab only loads the file when the SHA-256 checksum matches.",
-    "msgstr": "Địa chỉ https của known-cookies.json (cùng thư mục có known-cookies.json.sha256). Nút cập nhật ở tab Nền tảng chỉ nạp file khi mã SHA-256 khớp."
   },
   {
     "msgid": "The import preview has expired. Choose the file again.",

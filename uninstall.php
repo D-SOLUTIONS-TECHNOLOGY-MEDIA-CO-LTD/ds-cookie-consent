@@ -18,6 +18,7 @@ foreach ( array( 'dscc_settings', 'dscc_texts_vi', 'dscc_texts_en', 'dscc_db_ver
 
 wp_clear_scheduled_hook( 'dscc_cleanup_log' );
 wp_clear_scheduled_hook( 'dscc_scan_weekly' );
+wp_clear_scheduled_hook( 'dscc_known_db_update' );
 wp_unschedule_hook( 'dscc_scan_tick' );
 delete_transient( 'dscc_new_cookies' );
 delete_transient( 'dscc_beacon_new' );

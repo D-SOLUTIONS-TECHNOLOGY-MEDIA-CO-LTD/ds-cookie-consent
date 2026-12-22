@@ -163,6 +163,9 @@ final class PlatformsTab {
 		$result = KnownDbUpdater::update( $url );
 		if ( is_wp_error( $result ) ) {
 			Flash::add( 'error', $result->get_error_message() );
+		} elseif ( ! empty( $result['unchanged'] ) ) {
+			/* translators: %s: database version */
+			Flash::add( 'success', sprintf( __( 'The cookie database is already up to date (version %s).', 'ds-cookie-consent' ), $result['version'] ) );
 		} else {
 			/* translators: 1: database version, 2: number of platforms, 3: number of cookies */
 			Flash::add( 'success', sprintf( __( 'Cookie database updated to version %1$s (%2$d platforms, %3$d cookies).', 'ds-cookie-consent' ), $result['version'], $result['services'], $result['cookies'] ) );

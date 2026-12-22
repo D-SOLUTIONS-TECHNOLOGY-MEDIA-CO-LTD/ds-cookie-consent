@@ -131,8 +131,39 @@ class Dscc_Known_Db_Updater_Test extends WP_UnitTestCase {
 
 	public function test_an_older_download_never_replaces_the_bundled_database() {
 		$this->responses[ self::URL ] = array( 200, $this->newer_json( '2000.01.01.1' ) );
-		$this->assertIsArray( KnownDbUpdater::update( self::URL ) );
+		$result                       = KnownDbUpdater::update( self::URL );
+		$this->assertIsArray( $result );
+		$this->assertTrue( $result['unchanged'] );
+		$this->assertFileDoesNotExist( KnownDb::stored_path(), 'a download that is not newer is not written' );
 		$this->assertNotSame( '2000.01.01.1', KnownDb::load()->version() );
+	}
+
+	public function test_the_same_version_again_reports_unchanged() {
+		$this->responses[ self::URL ] = array( 200, $this->newer_json() );
+		$this->assertFalse( KnownDbUpdater::update( self::URL )['unchanged'] );
+		$this->assertTrue( KnownDbUpdater::update( self::URL )['unchanged'] );
+		$this->assertSame( '2099.01.01.1', KnownDb::load()->version() );
+	}
+
+	public function test_the_daily_cron_fetches_the_configured_url() {
+		add_filter(
+			'dscc_known_db_url',
+			static function () {
+				return Dscc_Known_Db_Updater_Test::URL;
+			}
+		);
+		$this->responses[ self::URL ] = array( 200, $this->newer_json() );
+		do_action( KnownDbUpdater::CRON_HOOK );
+		remove_all_filters( 'dscc_known_db_url' );
+		$this->assertSame( '2099.01.01.1', KnownDb::load()->version() );
+	}
+
+	public function test_the_daily_check_is_scheduled_and_removed() {
+		KnownDbUpdater::unschedule();
+		KnownDbUpdater::schedule();
+		$this->assertNotFalse( wp_next_scheduled( KnownDbUpdater::CRON_HOOK ) );
+		KnownDbUpdater::unschedule();
+		$this->assertFalse( wp_next_scheduled( KnownDbUpdater::CRON_HOOK ) );
 	}
 
 	public function test_a_tampered_stored_copy_is_ignored_on_load() {
@@ -144,7 +175,12 @@ class Dscc_Known_Db_Updater_Test extends WP_UnitTestCase {
 	}
 
 	public function test_configured_url_comes_from_the_setting_and_the_filter() {
-		$this->assertSame( '', KnownDbUpdater::configured_url() );
+		$this->assertSame( KnownDbUpdater::DEFAULT_URL, KnownDbUpdater::configured_url(), 'an empty setting follows the published database' );
+		$settings                             = get_option( 'dscc_settings' );
+		$settings['advanced']['known_db_url'] = 'https://own.littled.example/k.json';
+		update_option( 'dscc_settings', $settings );
+		\DSolutions\CookieConsent\Settings\Settings::flush();
+		$this->assertSame( 'https://own.littled.example/k.json', KnownDbUpdater::configured_url() );
 		add_filter(
 			'dscc_known_db_url',
 			static function () {
@@ -152,6 +188,9 @@ class Dscc_Known_Db_Updater_Test extends WP_UnitTestCase {
 			}
 		);
 		$this->assertSame( 'https://data.littled.example/x.json', KnownDbUpdater::configured_url() );
+		remove_all_filters( 'dscc_known_db_url' );
+		add_filter( 'dscc_known_db_url', '__return_empty_string' );
+		$this->assertSame( '', KnownDbUpdater::configured_url(), 'the filter can turn remote updates off' );
 		remove_all_filters( 'dscc_known_db_url' );
 	}
 

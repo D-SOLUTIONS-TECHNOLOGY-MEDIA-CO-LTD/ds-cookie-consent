@@ -306,8 +306,14 @@ msgstr "Đã thêm nền tảng tự định nghĩa."
 msgid "The cookie database update URL is not configured (Advanced tab)."
 msgstr "Chưa cấu hình URL cập nhật danh mục cookie (Nâng cao)."
 
-#. translators: 1: database version, 2: number of platforms, 3: number of cookies
+#. translators: %s: database version
 #: src/Admin/PlatformsTab.php:168
+#, php-format
+msgid "The cookie database is already up to date (version %s)."
+msgstr "Danh mục cookie đã là bản mới nhất (phiên bản %s)."
+
+#. translators: 1: database version, 2: number of platforms, 3: number of cookies
+#: src/Admin/PlatformsTab.php:171
 #, php-format
 msgid "Cookie database updated to version %1$s (%2$d platforms, %3$d cookies)."
 msgstr "Đã cập nhật danh mục cookie lên phiên bản %1$s (%2$d nền tảng, %3$d cookie)."
@@ -515,33 +521,33 @@ msgstr "Hãy chọn nhà cung cấp hoặc nhóm cookie."
 msgid "Could not save the cookie."
 msgstr "Không lưu được cookie."
 
-#: src/Catalog/KnownDbUpdater.php:41
+#: src/Catalog/KnownDbUpdater.php:83
 msgid "The update URL must be a valid https address."
 msgstr "URL cập nhật phải là địa chỉ https hợp lệ."
 
-#: src/Catalog/KnownDbUpdater.php:55
+#: src/Catalog/KnownDbUpdater.php:97
 msgid "Update refused: the accompanying SHA-256 checksum does not match the downloaded file."
 msgstr "Từ chối cập nhật: mã SHA-256 đi kèm không khớp với file tải về."
 
 #. translators: %s: first validation error
-#: src/Catalog/KnownDbUpdater.php:62
+#: src/Catalog/KnownDbUpdater.php:104
 #, php-format
 msgid "Update refused: the file is invalid (%s)."
 msgstr "Từ chối cập nhật: file không hợp lệ (%s)."
 
-#: src/Catalog/KnownDbUpdater.php:66
+#: src/Catalog/KnownDbUpdater.php:108
 msgid "Update refused: the file has no SHA-256 checksum to verify."
 msgstr "Từ chối cập nhật: file không có mã SHA-256 để kiểm tra."
 
-#: src/Catalog/KnownDbUpdater.php:123
+#: src/Catalog/KnownDbUpdater.php:176
 msgid "Could not download the cookie database file from the configured URL."
 msgstr "Không tải được file danh mục cookie từ URL đã cấu hình."
 
-#: src/Catalog/KnownDbUpdater.php:138
+#: src/Catalog/KnownDbUpdater.php:191
 msgid "Could not create the uploads/dscc folder."
 msgstr "Không tạo được thư mục uploads/dscc."
 
-#: src/Catalog/KnownDbUpdater.php:144
+#: src/Catalog/KnownDbUpdater.php:197
 msgid "Could not write the cookie database file to the uploads folder."
 msgstr "Không ghi được file danh mục cookie vào thư mục uploads."
 
@@ -1461,8 +1467,8 @@ msgid "Cookie database update URL"
 msgstr "URL cập nhật danh mục cookie"
 
 #: templates/admin/tab-advanced.php:202
-msgid "The https address of known-cookies.json (known-cookies.json.sha256 in the same folder). The update button on the Platforms tab only loads the file when the SHA-256 checksum matches."
-msgstr "Địa chỉ https của known-cookies.json (cùng thư mục có known-cookies.json.sha256). Nút cập nhật ở tab Nền tảng chỉ nạp file khi mã SHA-256 khớp."
+msgid "Leave empty to use the database published by D-Solutions. The plugin checks this address once a day and the update button on the Platforms tab checks it on demand; a file is only loaded when it is newer and its SHA-256 checksum (known-cookies.json.sha256 in the same folder) matches."
+msgstr "Để trống để dùng danh mục do D-Solutions phát hành. Plugin kiểm tra địa chỉ này mỗi ngày một lần, nút cập nhật ở tab Nền tảng kiểm tra ngay khi bấm; file chỉ được nạp khi mới hơn bản đang dùng và mã SHA-256 (known-cookies.json.sha256 cùng thư mục) khớp."
 
 #: templates/admin/tab-advanced.php:204
 msgid "Delete data on uninstall"

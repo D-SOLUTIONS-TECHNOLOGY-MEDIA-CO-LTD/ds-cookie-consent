@@ -44,10 +44,12 @@ Sau khi thêm, vào tab **Cookie** để khai báo cookie của nền tảng đ�
 
 ### Cập nhật danh mục cookie
 
-Danh mục đã biết nằm trong `data/known-cookies.json` kèm `data/known-cookies.json.sha256` (đi cùng plugin). Có thể cập nhật mà không cần phát hành plugin mới:
+Danh mục đã biết nằm trong `data/known-cookies.json` kèm `data/known-cookies.json.sha256` (đi cùng plugin). Danh mục được cập nhật mà không cần phát hành plugin mới:
 
-1. Đặt URL https của `known-cookies.json` ở **Nâng cao > URL cập nhật danh mục cookie** (hoặc bộ lọc [`dscc_known_db_url`](developer-hooks.md#dscc_known_db_url)).
-2. Ở tab Nền tảng bấm **Cập nhật danh mục cookie**.
+- Mặc định plugin lấy file trên nhánh `main` của repo GitHub: `https://raw.githubusercontent.com/D-SOLUTIONS-TECHNOLOGY-MEDIA-CO-LTD/ds-cookie-consent/main/data/known-cookies.json`. Commit bản dựng mới của `data/known-cookies.json` lên `main` là các site tự nhận.
+- Plugin tự kiểm tra mỗi ngày một lần (sự kiện cron `dscc_known_db_update`). Ở tab Nền tảng, nút **Cập nhật danh mục cookie** kiểm tra ngay.
+- Chỉ nạp khi file tải về có phiên bản mới hơn bản đang dùng; bằng hoặc cũ hơn thì giữ nguyên, không ghi gì.
+- Muốn dùng nguồn khác: điền URL https ở **Nâng cao > URL cập nhật danh mục cookie**. Muốn tắt hẳn: bộ lọc [`dscc_known_db_url`](developer-hooks.md#dscc_known_db_url) trả về chuỗi rỗng.
 
 Plugin tải file qua `wp_safe_remote_get` (từ chối địa chỉ nội bộ), tải thêm file `.sha256` cùng thư mục, và chỉ nạp khi SHA-256 khớp và cấu trúc hợp lệ (tối đa 2 MB, 400 nền tảng, 3.000 cookie). File `.sha256` có mà không khớp thì bị từ chối; file không có mã kiểm tra nào (cả `sha256` bên trong lẫn file `.sha256`) cũng bị từ chối. File hợp lệ được lưu ở `uploads/dscc/known-cookies.json` và dùng thay bản đi kèm. Cách dựng file này: [`tools/build-known-db/README.md`](../tools/build-known-db/README.md).
 

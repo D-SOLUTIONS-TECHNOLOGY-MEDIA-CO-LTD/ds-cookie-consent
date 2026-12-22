@@ -20,6 +20,7 @@ use DSolutions\CookieConsent\Admin\SvgUploadGuard;
 use DSolutions\CookieConsent\Blocker\OutputBuffer;
 use DSolutions\CookieConsent\Blocker\ScriptRules;
 use DSolutions\CookieConsent\Catalog\FrontendCatalogCache;
+use DSolutions\CookieConsent\Catalog\KnownDbUpdater;
 use DSolutions\CookieConsent\Consent\LogEndpoint;
 use DSolutions\CookieConsent\Consent\LogExporter;
 use DSolutions\CookieConsent\Frontend\Assets;
@@ -106,6 +107,7 @@ final class Plugin {
 		ScanRequest::register();
 		ScanRunner::register();
 		ScanScheduler::register();
+		KnownDbUpdater::register();
 
 		if ( is_admin() ) {
 			add_action( 'admin_init', array( Activator::class, 'maybe_upgrade' ) );
