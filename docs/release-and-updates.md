@@ -67,7 +67,7 @@ Các kiểm tra phụ:
 
 ## CI và workflow
 
-**`ci.yml`** chạy khi đẩy lên `main`, mở pull request, và được `release.yml` gọi lại. Các job: phpcs (chuẩn WordPress); `php -l` trên PHP 7.4 và 8.3; test đơn vị trên PHP 7.4 và 8.3; bản JS/CSS đã commit phải khớp bản dựng mới và qua ngân sách dung lượng; test Node (công cụ quét sâu, công cụ dựng cơ sở dữ liệu, và kiểm bộ mẫu sinh từ định nghĩa); dựng image Docker quét sâu và chạy `--help`; danh mục bản dịch biên dịch được và không còn chuỗi chưa dịch; lint workflow; dựng gói phát hành và lưu làm artifact 7 ngày.
+**`ci.yml`** chạy khi đẩy lên `main`, mở pull request, và được `release.yml` gọi lại. Các job: phpcs (chuẩn WordPress); `php -l` trên PHP 7.4 và 8.3; test đơn vị trên PHP 7.4 và 8.3; test tích hợp WordPress trong wp-env; bản JS/CSS đã commit phải khớp bản dựng mới và qua ngân sách dung lượng; test Node (công cụ quét sâu, công cụ dựng cơ sở dữ liệu, và kiểm bộ mẫu sinh từ định nghĩa); dựng image Docker quét sâu và chạy `--help`; danh mục bản dịch biên dịch được và không còn chuỗi chưa dịch; lint workflow; dựng gói phát hành và lưu làm artifact 7 ngày.
 
 **`release.yml`** chạy khi đẩy tag `v*`:
 

@@ -46,6 +46,13 @@ tests_add_filter(
 		// The plugin upgrades its schema on the first request (plugins_loaded). Test cases turn CREATE TABLE into
 		// temporary-table statements; do the same while the plugin boots, otherwise real tables would be created here
 		// and tests that drop tables (uninstall) could not remove them. The filter is removed after plugins_loaded.
+		// The wp-env tests site shares this database and runs the plugin for real, so real tables with its catalog may
+		// already exist. They would shadow the temporary ones (the schema sees them and creates nothing) and leak
+		// their rows into every test, so they are dropped first.
+		global $wpdb;
+		foreach ( array( 'dscc_consent_log', 'dscc_services', 'dscc_cookies', 'dscc_scan_runs' ) as $dscc_table ) {
+			$wpdb->query( 'DROP TABLE IF EXISTS `' . $wpdb->prefix . $dscc_table . '`' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- fixed table names in the test database.
+		}
 		add_filter( 'query', 'dscc_tests_create_temporary_tables' );
 		require $dscc_plugin_dir . '/ds-cookie-consent.php';
 	}
