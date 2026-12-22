@@ -1,5 +1,5 @@
 {
-  "meta": { "version": "2026.11.28.1", "generated_at": "2026-11-28T03:00:00Z" },
+  "meta": { "version": "2026.12.21.1", "generated_at": "2026-12-21T03:00:00Z" },
   "services": [
     {
       "slug": "ds-cookie-consent", "name": "DS Cookie Consent", "category": "necessary",
@@ -329,10 +329,19 @@
       "provider_company": "Pancake (StaryChat)", "privacy_url": "https://pancake.vn", "country": "VN", "is_third_party": true,
       "script_patterns": {
         "hosts": ["pancake.vn", "pages.fm"],
-        "src_regex": [],
+        "src_regex": ["chat-plugin\\.pancake\\.vn/main/"],
         "inline_regex": ["pancake-chat-plugin-root", "pke_chat_plugin"]
       },
-      "cookies": []
+      "cookies": [
+        { "name": "PANCAKE_CHAT_SESSION_*", "storage": "localStorage", "duration_vi": "Đến khi bạn xoá dữ liệu trình duyệt", "duration_en": "Until browser data is cleared", "duration_seconds": null,
+          "purpose_vi": "Lưu phiên trò chuyện đang mở để khách quay lại vẫn thấy cuộc hội thoại", "purpose_en": "Keeps the open chat session so the conversation is still there when the visitor returns", "domain_hint": "" },
+        { "name": "TIME_CLOSE_WELCOME_MSG", "storage": "localStorage", "duration_vi": "Đến khi bạn xoá dữ liệu trình duyệt", "duration_en": "Until browser data is cleared", "duration_seconds": null,
+          "purpose_vi": "Ghi thời điểm khách đóng lời chào để không hiện lại ngay", "purpose_en": "Records when the visitor closed the welcome message so it does not reappear right away", "domain_hint": "" },
+        { "name": "pke_client_session", "storage": "sessionStorage", "duration_vi": "Phiên", "duration_en": "Session", "duration_seconds": null,
+          "purpose_vi": "Mã phiên của khung chat trong tab đang mở", "purpose_en": "Chat widget session ID for the open tab", "domain_hint": "" },
+        { "name": "user_activities_*", "storage": "localStorage", "duration_vi": "Đến khi bạn xoá dữ liệu trình duyệt", "duration_en": "Until browser data is cleared", "duration_seconds": null,
+          "purpose_vi": "Lưu tối đa 20 trang khách đã xem gần đây (tiêu đề, địa chỉ) để gửi kèm khi khách nhắn tin", "purpose_en": "Keeps up to 20 recently viewed pages (title, URL) to send along when the visitor starts a chat", "domain_hint": "" }
+      ]
     },
     {
       "slug": "intercom", "name": "Intercom", "category": "analytics",

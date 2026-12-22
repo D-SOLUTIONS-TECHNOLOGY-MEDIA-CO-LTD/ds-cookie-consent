@@ -4,6 +4,10 @@
 
 ## Chưa phát hành
 
+### Changed
+
+- **Pancake (chat plugin)** trong cơ sở dữ liệu cookie đã biết (`2026.12.21.1`) có thêm các khoá lưu trữ đo trên site thật: `user_activities_*`, `PANCAKE_CHAT_SESSION_*`, `TIME_CLOSE_WELCOME_MSG` (localStorage) và `pke_client_session` (sessionStorage); nhận diện thêm script `chat-plugin.pancake.vn/main/`. Các khoá này giờ được nhận ra và xếp vào nhóm Chức năng trong danh sách cookie và báo cáo quét, thay vì hiện là chưa phân loại.
+
 ## 1.0.2
 
 ### Added
