@@ -4,7 +4,7 @@ Tags: cookie, consent, gdpr, consent mode, privacy
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,11 @@ Settings, caches and scheduled events are removed. The consent log and the catal
 
 == Changelog ==
 
+= 1.0.3 =
+* The known-cookie database now updates itself: once a day the plugin checks the database published in the plugin repository and loads it when it is newer and its SHA-256 checksum matches. Leave the update URL on the Advanced tab empty to use it, enter another https URL to change the source, or return an empty string from the `dscc_known_db_url` filter to turn it off.
+* The Platforms tab update button reports when the database is already up to date.
+* Pancake chat: its browser storage keys are recognised and classified as Functional.
+
 = 1.0.2 =
 * Google AdSense added to the known-cookie database (cookies `__gads`, `__gpi`, `__eoi`, Marketing category). A deep scan reports any AdSense host contacted before consent (or after refusal) as a violation, even without an AdSense cookie.
 * Accessibility: the Platforms tab checkboxes are 25px so they meet the 24px minimum target size (WCAG 2.2, 2.5.8).
@@ -103,6 +108,9 @@ Settings, caches and scheduled events are removed. The consent log and the catal
 * English source strings with a Vietnamese translation; GitHub Releases updater.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Daily automatic update of the known-cookie database from the plugin repository; Pancake chat storage keys recognised.
 
 = 1.0.2 =
 Google AdSense in the known-cookie database; deep scan flags AdSense before consent as a violation.

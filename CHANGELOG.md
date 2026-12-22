@@ -2,7 +2,7 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), phiên bản theo [Semantic Versioning](https://semver.org/). Workflow phát hành lấy phần của từng phiên bản (từ dòng `## x.y.z` tới dòng `##` kế tiếp) làm ghi chú của GitHub Release, nên giữ đúng dạng tiêu đề này.
 
-## Chưa phát hành
+## 1.0.3
 
 ### Added
 
