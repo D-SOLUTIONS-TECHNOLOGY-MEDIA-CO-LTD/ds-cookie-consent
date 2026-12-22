@@ -4,7 +4,8 @@
 # Source strings are English; Vietnamese comes from tools/i18n/vi-translations.json.
 set -e
 cd "$(dirname "$0")/../.."
-PLUGIN_DIR=wp-content/plugins/ds_cookie_consent
+# wp-env mounts the plugin under the name of the checkout folder.
+PLUGIN_DIR="wp-content/plugins/$(basename "$PWD")"
 
 npx wp-env run cli --env-cwd="$PLUGIN_DIR" wp i18n make-pot . languages/ds-cookie-consent.pot \
   --slug=ds-cookie-consent --domain=ds-cookie-consent \
