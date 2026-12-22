@@ -1,0 +1,42 @@
+name: E2E
+
+# Playwright suite against a wp-env site: banner, consent flows, blocker, scanner, deep scan, admin screens.
+# It takes about 20 minutes (one worker: the tests share one WordPress database), so it does not run on every push:
+# the release workflow calls it before a tag is published, and it can be started by hand before merging large changes.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Playwright (wp-env)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Deep scan tool dependencies
+        working-directory: tools/deep-scan
+        run: npm ci --ignore-scripts
+      # The suite and the deep scan tool pin different Playwright versions; each needs its own browser build.
+      - run: npx playwright install --with-deps chromium
+      - name: Browser of the deep scan tool
+        working-directory: tools/deep-scan
+        run: npx playwright install chromium
+      - run: npm run env:start
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-results
+          path: test-results
+          retention-days: 7

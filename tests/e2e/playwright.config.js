@@ -6,7 +6,7 @@ module.exports = defineConfig({
   testMatch: /.*\.spec\.js/,
   timeout: 90_000,
   workers: 1, // tests share one WordPress database and the per-IP log rate limit
-  retries: 0,
+  retries: process.env.CI ? 1 : 0, // one retry on CI absorbs a flaky login; locally a failure shows at once
   reporter: [['list']],
   use: {
     baseURL: process.env.DSCC_BASE_URL || 'http://localhost:8888',

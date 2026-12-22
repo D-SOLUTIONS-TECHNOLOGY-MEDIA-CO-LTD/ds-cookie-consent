@@ -1,6 +1,6 @@
 name: Release
 
-# A tag such as v1.0.0 runs the whole CI first, builds the package, and only then publishes it as a GitHub Release
+# A tag such as v1.0.0 runs the whole CI and the E2E suite first, builds the package, and only then publishes it as a GitHub Release
 # with the asset ds-cookie-consent.zip. Sites update from it through the in-plugin updater.
 # Repository: https://github.com/D-SOLUTIONS-TECHNOLOGY-MEDIA-CO-LTD/ds-cookie-consent
 on:
@@ -15,9 +15,13 @@ jobs:
     name: CI on this commit
     uses: ./.github/workflows/ci.yml
 
+  e2e:
+    name: E2E on this commit
+    uses: ./.github/workflows/e2e.yml
+
   build:
     name: Build the package
-    needs: ci
+    needs: [ci, e2e]
     runs-on: ubuntu-latest
     permissions:
       contents: read

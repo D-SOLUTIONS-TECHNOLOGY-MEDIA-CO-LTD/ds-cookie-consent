@@ -114,9 +114,10 @@ test.describe('platform picker', () => {
     expect(await frontServices(page)).toContain('littled-chat-widget');
   });
 
-  test('update button is disabled until a source URL is configured', async ({ page }) => {
+  test('update button follows the published database when no source URL is configured', async ({ page }) => {
     await page.goto(TAB('platforms'));
-    await expect(page.getByRole('button', { name: 'Cập nhật danh mục cookie' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Cập nhật danh mục cookie' })).toBeEnabled();
+    await expect(page.getByText('raw.githubusercontent.com/D-SOLUTIONS-TECHNOLOGY-MEDIA-CO-LTD/ds-cookie-consent/main/data/known-cookies.json')).toBeVisible();
   });
 });
 

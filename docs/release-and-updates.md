@@ -72,8 +72,9 @@ Các kiểm tra phụ:
 **`release.yml`** chạy khi đẩy tag `v*`:
 
 1. `ci`: chạy toàn bộ CI trên commit đó.
-2. `build`: dựng gói với `DSCC_RELEASE_TAG` (thất bại nếu tag khác phiên bản plugin), tách ghi chú từ mục `## x.y.z` của `CHANGELOG.md` (thất bại nếu không có), tạo file `.sha256`; chạy với quyền chỉ đọc.
-3. `publish`: job riêng có quyền ghi, kiểm lại mã SHA-256 của gói rồi `gh release create` kèm `ds-cookie-consent.zip` (thêm `--prerelease` nếu tag có dấu `-`).
+2. `e2e`: chạy bộ Playwright (`e2e.yml`) trên site wp-env, khoảng 20 phút; chạy lại 1 lần nếu test lỗi. Có thể chạy tay `e2e.yml` từ tab Actions trước khi merge thay đổi lớn.
+3. `build` (chờ `ci` và `e2e` cùng qua): dựng gói với `DSCC_RELEASE_TAG` (thất bại nếu tag khác phiên bản plugin), tách ghi chú từ mục `## x.y.z` của `CHANGELOG.md` (thất bại nếu không có), tạo file `.sha256`; chạy với quyền chỉ đọc.
+4. `publish`: job riêng có quyền ghi, kiểm lại mã SHA-256 của gói rồi `gh release create` kèm `ds-cookie-consent.zip` (thêm `--prerelease` nếu tag có dấu `-`).
 
 Mọi action của bên thứ ba được ghim bằng mã commit đầy đủ.
 
